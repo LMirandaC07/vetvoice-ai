@@ -64,6 +64,9 @@ public class AppointmentService {
     @Transactional
     public Appointment cancel(Long id) {
         Appointment appointment = findById(id);
+        if (appointment.getStatus() == AppointmentStatus.COMPLETED) {
+            throw new AppointmentConflictException("Uma consulta concluída não pode ser cancelada.");
+        }
         appointment.cancel();
         return appointment; // dirty checking cuida do UPDATE
     }
@@ -71,6 +74,10 @@ public class AppointmentService {
     @Transactional
     public Appointment confirm(Long id) {
         Appointment appointment = findById(id);
+        if (appointment.getStatus() == AppointmentStatus.CANCELLED
+                || appointment.getStatus() == AppointmentStatus.COMPLETED) {
+            throw new AppointmentConflictException("Esta consulta não pode ser confirmada.");
+        }
         appointment.confirm();
         return appointment;
     }
