@@ -252,3 +252,39 @@ load().catch(() => {
   view.textContent = 'Não foi possível carregar os dados. Recarregue a página para tentar novamente.'
 })
 
+const assistant = $('#assistant')
+const assistantForm = $('#assistant-form')
+const assistantAnswer = $('#assistant-answer')
+$('#open-assistant').addEventListener('click', () => assistant.showModal())
+$('#close-assistant').addEventListener('click', () => assistant.close())
+
+assistantForm.addEventListener('submit', async (event) => {
+  event.preventDefault()
+  const question = new FormData(assistantForm).get('question').trim()
+  if (!question) return
+  const send = assistantForm.querySelector('[type=submit]')
+  send.disabled = true
+  assistantAnswer.hidden = false
+  assistantAnswer.textContent = 'Aguardando resposta…'
+  try {
+    const path = demo ? '/api/ai/assistant' : '/api/ai/ask'
+    const response = await fetch(path, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({question}),
+      signal: AbortSignal.timeout(90000),
+    })
+    if (response.status === 429) {
+      assistantAnswer.textContent = 'O assistente atingiu o limite de perguntas. Tente mais tarde.'
+    } else if (!response.ok) {
+      assistantAnswer.textContent = 'O assistente está indisponível agora. Tente novamente mais tarde.'
+    } else {
+      assistantAnswer.textContent = (await response.json()).answer
+    }
+  } catch {
+    assistantAnswer.textContent = 'Não foi possível receber uma resposta. Tente novamente.'
+  } finally {
+    send.disabled = false
+  }
+})
+

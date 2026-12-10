@@ -19,6 +19,7 @@
         <a href="#pets">Pets</a>
         <a href="#clients">Tutores</a>
         <a href="#veterinarians">Equipe</a>
+        <button class="nav-assistant" id="open-assistant" type="button">Assistente</button>
       </nav>
     </header>
     <main id="main">
@@ -37,6 +38,15 @@
       <div id="fields"></div>
       <p class="feedback error" id="form-error" role="alert" hidden></p>
       <button class="primary" id="submit" type="submit">Salvar</button>
+    </form>
+  </dialog>
+  <dialog id="assistant">
+    <form id="assistant-form">
+      <header class="dialog-heading"><h2>Assistente</h2><button type="button" id="close-assistant" class="quiet">Fechar</button></header>
+      <p class="assistant-hint">Pergunte sobre a agenda ou os cadastros. Não inclua dados pessoais.</p>
+      <label>Sua pergunta<textarea name="question" rows="3" maxlength="500" required placeholder="Como cadastro um novo pet?"></textarea></label>
+      <button class="primary" type="submit">Perguntar</button>
+      <p id="assistant-answer" class="assistant-answer" role="status" hidden></p>
     </form>
   </dialog>
   <noscript>Ative o JavaScript para abrir a agenda.</noscript>

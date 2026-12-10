@@ -142,7 +142,9 @@ O repositório inclui um `Dockerfile` multi-stage para construir e executar a AP
 
 O endpoint de IA fica desativado na imagem por padrão (`VETVOICE_AI_RAG_ENABLED=false`), pois o Ollama está configurado localmente e precisa de um serviço de modelo acessível para funcionar em produção. Para ativá-lo, configure um Ollama remoto e defina `VETVOICE_AI_RAG_ENABLED=true`.
 
-**Demo pública:** [Agenda VetVoice](https://vetvoice-ai.onrender.com/). A agenda, os tutores, os pets e a equipe usam dados fictícios separados por navegador. A API e as migrations são verificadas no GitHub Actions. O endpoint experimental de IA requer Ollama na configuração local.
+**Demo pública:** [Agenda VetVoice](https://vetvoice-ai.onrender.com/). A agenda, os tutores, os pets e a equipe usam dados fictícios separados por navegador. A API e as migrations são verificadas no GitHub Actions.
+
+O assistente público usa a API da Groq. Configure `GROQ_API_KEY` como segredo do serviço na Render, usando um projeto no plano gratuito. Somente a pergunta digitada segue para o provedor. O assistente local continua usando Ollama.
 
 Em `http://localhost:8080/`, a mesma interface usa a API Java e o PostgreSQL locais. Abra `/?demo` para usar os dados de demonstração sem alimentar o banco.
 

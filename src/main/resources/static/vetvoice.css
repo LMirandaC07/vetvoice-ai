@@ -28,6 +28,10 @@ button:disabled { cursor: wait; opacity: .62; }
 nav { display: flex; align-self: stretch; gap: 22px; margin-left: auto; }
 nav a { display: grid; place-items: center; border-bottom: 2px solid transparent; color: var(--muted); font-size: .89rem; }
 nav a[aria-current="page"] { border-color: var(--forest); color: var(--forest); font-weight: 700; }
+.nav-assistant { padding: 0; border: 0; background: transparent; color: var(--forest); font-size: .89rem; font-weight: 700; }
+.nav-assistant:hover { text-decoration: underline; text-underline-offset: 3px; }
+.assistant-hint { color: var(--muted); margin-bottom: 13px; font-size: .87rem; }
+.assistant-answer { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; margin-top: 14px; border: 1px solid var(--rule); border-radius: 7px; }
 main { flex: 1; width: min(100%, 1260px); margin: 0 auto; padding: 42px 25px 50px; }
 .page-heading, .section-heading, .dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
 .page-heading { margin-bottom: 27px; }
@@ -85,7 +89,7 @@ footer { padding: 15px 25px; text-align: center; color: var(--muted); font-size:
 @media (max-width: 580px) {
   .masthead { flex-wrap: wrap; gap: 0 12px; padding: 12px 15px 0; }
   .workspace { padding-left: 11px; }
-  nav { flex: 1 0 100%; gap: 20px; min-height: 43px; }
+  nav { flex: 1 0 100%; gap: 0; justify-content: space-between; min-height: 43px; }
   main { padding: 24px 12px 35px; }
   .page-heading { align-items: end; }
   .section-heading { padding: 13px 10px; }
