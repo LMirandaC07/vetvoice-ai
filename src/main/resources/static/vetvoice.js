@@ -279,7 +279,10 @@ assistantForm.addEventListener('submit', async (event) => {
     } else if (!response.ok) {
       assistantAnswer.textContent = 'O assistente está indisponível agora. Tente novamente mais tarde.'
     } else {
-      assistantAnswer.textContent = (await response.json()).answer
+      const result = await response.json()
+      assistantAnswer.textContent = result.source === 'guide'
+        ? 'Guia do VetVoice · ' + result.answer
+        : result.answer
     }
   } catch {
     assistantAnswer.textContent = 'Não foi possível receber uma resposta. Tente novamente.'

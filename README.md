@@ -144,7 +144,7 @@ O endpoint de IA fica desativado na imagem por padrão (`VETVOICE_AI_RAG_ENABLED
 
 **Demo pública:** [Agenda VetVoice](https://vetvoice-ai.onrender.com/). A agenda, os tutores, os pets e a equipe usam dados fictícios separados por navegador. A API e as migrations são verificadas no GitHub Actions.
 
-O assistente público usa a API da Groq. Configure `GROQ_API_KEY` como segredo do serviço na Render, usando um projeto no plano gratuito. Somente a pergunta digitada segue para o provedor. O assistente local continua usando Ollama.
+O assistente público usa a API do Gemini quando `GEMINI_API_KEY` está configurada como segredo do serviço na Render. Mantenha o projeto do Google AI Studio no plano gratuito. Somente a pergunta digitada segue para o provedor. Sem a chave, a interface mostra respostas do guia do VetVoice. O assistente local continua usando Ollama.
 
 Em `http://localhost:8080/`, a mesma interface usa a API Java e o PostgreSQL locais. Abra `/?demo` para usar os dados de demonstração sem alimentar o banco.
 
