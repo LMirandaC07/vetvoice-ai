@@ -1,18 +1,12 @@
-<div align="center">
+# VetVoice AI
 
-# 🐾 VetVoice AI
+API REST para gestão de clínicas veterinárias. O PostgreSQL impede reservas duplicadas, e um teste de integração verifica que apenas uma das 10 tentativas simultâneas é persistida.
 
-### API REST para gestão de clínicas veterinárias com Java, Spring Boot e PostgreSQL
+![Java 21](https://img.shields.io/badge/Java%2021-26364A?style=flat-square&logo=openjdk&logoColor=white) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-26364A?style=flat-square&logo=springboot&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-26364A?style=flat-square&logo=postgresql&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-26364A?style=flat-square&logo=docker&logoColor=white)
 
-[![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://www.java.com/)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
-[![Build](https://github.com/LMirandaC07/vetvoice-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/LMirandaC07/vetvoice-ai/actions)
+[Agenda de demonstração](https://vetvoice-ai.onrender.com/) · [GitHub Actions](https://github.com/LMirandaC07/vetvoice-ai/actions)
 
-</div>
-
-## 📌 Sobre o projeto
+## Sobre o projeto
 
 O **VetVoice AI** é um projeto backend que desenvolvi para aplicar conceitos de desenvolvimento de APIs em um cenário de clínica veterinária.
 
@@ -20,19 +14,19 @@ A aplicação gerencia **clientes, pets, veterinários e consultas**, com persis
 
 > O foco do projeto é estudar uma API além do CRUD básico, incluindo regras de negócio, concorrência, testes e integração com IA.
 
-## ✨ Funcionalidades
+## Funcionalidades
 
-- 👤 Cadastro e gerenciamento de clientes
-- 🐶 Cadastro e gerenciamento de pets
-- 🩺 Cadastro e gerenciamento de veterinários
-- 📅 Criação, confirmação e cancelamento de consultas
-- ✅ Validação dos dados recebidos pela API
-- 🗃️ Versionamento do banco com Flyway
-- 🔒 Proteção contra agendamentos duplicados no mesmo horário
-- 🧪 Teste de integração para requisições concorrentes
-- 🤖 Endpoint experimental utilizando Spring AI
+- Cadastro e gerenciamento de clientes
+- Cadastro e gerenciamento de pets
+- Cadastro e gerenciamento de veterinários
+- Criação, confirmação e cancelamento de consultas
+- Validação dos dados recebidos pela API
+- Versionamento do banco com Flyway
+- Proteção contra agendamentos duplicados no mesmo horário
+- Teste de integração para requisições concorrentes
+- Endpoint experimental utilizando Spring AI
 
-## 🛠️ Tecnologias
+## Tecnologias
 
 | Tecnologia | Uso no projeto |
 |---|---|
@@ -46,7 +40,7 @@ A aplicação gerencia **clientes, pets, veterinários e consultas**, com persis
 | **Spring AI** | Integração experimental com IA |
 | **Maven** | Build e gerenciamento de dependências |
 
-## 🏗️ Estrutura
+## Estrutura
 
 Os pacotes são organizados por domínio. Cada área mantém próximos os seus controllers, services, repositories, entidades e DTOs.
 
@@ -68,7 +62,7 @@ HTTP Request
 Controller → Service → Repository → PostgreSQL
 ```
 
-## 🔒 Concorrência no agendamento
+## Concorrência no agendamento
 
 Um dos pontos que quis explorar foi o **double-booking**: duas requisições tentando reservar o mesmo veterinário para o mesmo horário.
 
@@ -77,7 +71,7 @@ Por isso, o PostgreSQL também possui uma restrição para impedir dois agendame
 
 O `AppointmentConcurrencyTest` simula **10 tentativas simultâneas** para o mesmo horário e verifica que apenas uma reserva é persistida.
 
-## 📡 Endpoints principais
+## Endpoints principais
 
 | Método | Endpoint | Descrição |
 |---|---|---|
@@ -89,7 +83,7 @@ O `AppointmentConcurrencyTest` simula **10 tentativas simultâneas** para o mesm
 | `PATCH` | `/api/appointments/{id}/cancel` | Cancela uma consulta |
 | `POST` | `/api/ai/ask` | Envia uma mensagem ao assistente experimental |
 
-## 🚀 Executando o projeto
+## Executando o projeto
 
 ### Pré-requisitos
 
@@ -130,13 +124,13 @@ http://localhost:8080
 mvn test
 ```
 
-## 🤖 Integração com IA
+## Integração com IA
 
 O endpoint `/api/ai/ask` é uma integração inicial com **Spring AI e Ollama**. Atualmente, o assistente responde utilizando uma base de conhecimento e um prompt de sistema, mas ainda não executa operações como criar ou cancelar consultas.
 
 Para utilizar esse endpoint, execute o Ollama com os modelos configurados em `application.yml` e defina `SPRING_AI_OLLAMA_BASE_URL` se ele não estiver em `http://localhost:11434`. O módulo RAG exige acesso ao modelo de embeddings durante a inicialização.
 
-## ☁️ Deploy
+## Deploy
 
 O repositório inclui um `Dockerfile` multi-stage para construir e executar a API com Java 21. Em uma hospedagem que forneça PostgreSQL, configure `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER` e `PGPASSWORD`, além da variável `PORT` fornecida pela plataforma.
 
@@ -148,7 +142,7 @@ O assistente público usa a API do Gemini quando `GEMINI_API_KEY` está configur
 
 Em `http://localhost:8080/`, a mesma interface usa a API Java e o PostgreSQL locais. Abra `/?demo` para usar os dados de demonstração sem alimentar o banco.
 
-## 🗺️ Próximos passos
+## Próximos passos
 
 - [ ] Aumentar a cobertura de testes das regras de negócio
 - [ ] Documentar a API com OpenAPI / Swagger
@@ -156,7 +150,7 @@ Em `http://localhost:8080/`, a mesma interface usa a API Java e o PostgreSQL loc
 - [ ] Permitir que o assistente consulte horários de forma controlada
 - [x] Realizar deploy da aplicação
 
-## 🎯 Aprendizados
+## Aprendizados
 
 Durante o desenvolvimento, trabalhei principalmente com:
 
@@ -169,17 +163,11 @@ Durante o desenvolvimento, trabalhei principalmente com:
 - testes de integração com PostgreSQL;
 - primeiros passos com IA generativa em uma aplicação Java.
 
-## 👨‍💻 Autor
+## Autor
 
 **Luis Miranda**
 
 Estudante de **Análise e Desenvolvimento de Sistemas** e desenvolvedor em formação com foco em backend.
 
 [GitHub](https://github.com/LMirandaC07)
-
----
-
-<div align="center">
-Desenvolvido para estudo, prática e evolução do meu portfólio em desenvolvimento backend.
-</div>
 
